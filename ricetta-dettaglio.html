@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="La ricetta tradizionale del Risotto alla Milanese con zafferano, preparata con il riso Carnaroli della Riseria Capittini.">
+    <title>Risotto alla Milanese - Ricetta | Riseria Capittini</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header header--light" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="nav__logo-image">
+            </a>
+            <button class="nav__toggle" id="navToggle" aria-label="Menu">
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+            </button>
+            <ul class="nav__menu" id="navMenu">
+                <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="prodotti.html" class="nav__link">Prodotti</a></li>
+                <li class="nav__item"><a href="ricette.html" class="nav__link nav__link--active">Ricette</a></li>
+                <li class="nav__item"><a href="contatti.html" class="nav__link">Contatti</a></li>
+                <li class="nav__item">
+                    <button class="nav__cart-btn" id="cartBtn" aria-label="Carrello">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 01-8 0"></path>
+                        </svg>
+                        <span class="nav__cart-count" id="cartCount">0</span>
+                        <span class="nav__cart-text">Carrello</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart" id="cart">
+        <div class="cart__overlay" id="cartOverlay"></div>
+        <div class="cart__sidebar">
+            <div class="cart__header">
+                <h2 class="cart__title">Il Tuo Carrello</h2>
+                <button class="cart__close" id="cartClose" aria-label="Chiudi carrello">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart__body" id="cartBody">
+                <div class="cart__empty" id="cartEmpty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg>
+                    <p>Il tuo carrello è vuoto</p>
+                    <span>Aggiungi i prodotti che desideri</span>
+                </div>
+                <div class="cart__items" id="cartItems"></div>
+            </div>
+            <div class="cart__footer" id="cartFooter">
+                <div class="cart__total">
+                    <span>Totale</span>
+                    <span class="cart__total-price" id="cartTotal">€0.00</span>
+                </div>
+                <a href="checkout.html" class="btn btn--primary cart__checkout">Procedi all'Ordine</a>
+                <p class="cart__note">Spedizione gratuita per ordini superiori a €50</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Cart FAB -->
+    <button class="cart-fab" id="cartFab" aria-label="Carrello">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        <span class="cart-fab__count" id="cartFabCount">0</span>
+    </button>
+
+    <main class="recipe-detail">
+        <!-- Recipe Hero -->
+        <section class="recipe-hero">
+            <div class="recipe-hero__image">
+                <img src="assets/images/recipe-risotto-classico-large.jpg" alt="Risotto alla Milanese"
+                    id="recipeHeroImg">
+            </div>
+            <div class="container">
+                <div class="recipe-hero__content">
+                    <div class="recipe-hero__back-container">
+                        <a href="ricette.html" class="recipe-hero__back" id="backLink">← Torna alle Ricette</a>
+                    </div>
+                    <span class="recipe-hero__category">Risotti</span>
+                    <h1 class="recipe-hero__title">Risotto alla Milanese</h1>
+                    <div class="recipe-hero__meta">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                                height="18" style="vertical-align: text-bottom; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            25 min
+                        </span>
+                        <span>● Facile</span>
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                                height="18" style="vertical-align: text-bottom; margin-right: 4px;">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            4 Persone
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recipe-content">
+            <div class="container">
+                <div class="recipe-grid">
+                    <!-- Left Column: Steps -->
+                    <div class="recipe-main">
+                        <p class="recipe-intro">
+                            Il Risotto alla Milanese è un classico intramontabile della cucina lombarda, famoso per il
+                            suo inconfondibile colore dorato dato dallo zafferano e la sua cremosità.
+                            Preparato rigorosamente con riso Carnaroli o Arborio, richiede una cottura lenta e
+                            amorevole.
+                        </p>
+
+                        <div class="recipe-steps">
+                            <h2 class="recipe-section-title">Preparazione</h2>
+
+                            <div class="step">
+                                <span class="step__number">01</span>
+                                <div class="step__content">
+                                    <h3>Il Soffritto</h3>
+                                    <p>Tritate finemente la cipolla e fatela appassire in una casseruola con metà del
+                                        burro (o midollo di bue per la versione tradizionale) a fuoco dolce finché non
+                                        diventa trasparente.</p>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <span class="step__number">02</span>
+                                <div class="step__content">
+                                    <h3>La Tostatura</h3>
+                                    <p>Aggiungete il riso e fatelo tostare per un paio di minuti a fiamma vivace,
+                                        mescolando continuamente finché i chicchi non diventano traslucidi. Sfumate con
+                                        il vino bianco e lasciate evaporare l'alcol.</p>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <span class="step__number">03</span>
+                                <div class="step__content">
+                                    <h3>La Cottura</h3>
+                                    <p>Aggiungete un mestolo di brodo bollente alla volta, aspettando che venga
+                                        assorbito prima di aggiungerne altro. Continuate a mescolare. A metà cottura,
+                                        sciogliete lo zafferano in un po' di brodo e unitelo al riso: vedrete
+                                        sprigionarsi il meraviglioso colore oro.</p>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <span class="step__number">04</span>
+                                <div class="step__content">
+                                    <h3>La Mantecatura</h3>
+                                    <p>Quando il riso è al dente (circa 16-18 minuti), spegnete il fuoco. Aggiungete il
+                                        burro freddo rimasto e il Parmigiano Reggiano grattugiato. Mescolate
+                                        energicamente per incorporare aria e rendere il risotto all'onda. Lasciate
+                                        riposare 2 minuti prima di servire.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Ingredients & Product -->
+                    <aside class="recipe-sidebar">
+                        <div class="ingredients-card">
+                            <h2 class="recipe-section-title">Ingredienti</h2>
+                            <ul class="ingredients-list">
+                                <li><strong>320g</strong> Riso Carnaroli</li>
+                                <li><strong>1 bustina</strong> Zafferano</li>
+                                <li><strong>1L</strong> Brodo di carne</li>
+                                <li><strong>1/2</strong> Cipolla dorata</li>
+                                <li><strong>1/2 bicchiere</strong> Vino bianco secco</li>
+                                <li><strong>80g</strong> Burro</li>
+                                <li><strong>80g</strong> Parmigiano Reggiano</li>
+                                <li>Sale q.b.</li>
+                            </ul>
+                        </div>
+
+                        <div class="shop-card product-highlight">
+                            <div class="shop-card__image">
+                                <img src="assets/images/product-carnaroli-1kg.jpg" alt="Riso Carnaroli">
+                                <span class="shop-card__badge">Perfetto per questa ricetta</span>
+                            </div>
+                            <div class="shop-card__content">
+                                <span class="shop-card__category">Il Riso Consigliato</span>
+                                <h3 class="shop-card__title">Carnaroli</h3>
+                                <p class="shop-card__description">Riso Superfino ideale per risotti mantecati.</p>
+
+                                <div class="shop-card__options">
+                                    <label class="shop-card__label">Formato</label>
+                                    <div class="shop-card__formats">
+                                        <button class="shop-card__format active" data-price="8.50" data-format="1kg">1
+                                            kg</button>
+                                        <button class="shop-card__format" data-price="12.00" data-format="1.5kg">1.5
+                                            kg</button>
+                                        <button class="shop-card__format" data-price="38.00" data-format="5kg">5
+                                            kg</button>
+                                    </div>
+                                </div>
+
+                                <div class="shop-card__footer">
+                                    <div class="shop-card__price-qty">
+                                        <span class="shop-card__price">€<span class="price-value">8.50</span></span>
+                                        <div class="shop-card__qty">
+                                            <button class="shop-card__qty-btn minus">−</button>
+                                            <input type="number" class="shop-card__qty-input" value="1" min="1"
+                                                max="99">
+                                            <button class="shop-card__qty-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <button class="shop-card__add" data-id="carnaroli" data-name="Riso Carnaroli">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        Aggiungi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="footer__logo-image">
+                    <p class="footer__tagline">L'arte del riso dal 1881</p>
+                </div>
+                <nav class="footer__nav">
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Esplora</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="index.html#storia">La Nostra Storia</a></li>
+                            <li><a href="index.html#museo">Il Museo</a></li>
+                            <li><a href="prodotti.html">Prodotti</a></li>
+                            <li><a href="ricette.html">Ricette</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Informazioni</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#">Spedizioni</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Riseria Capittini. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CSS for Detail Page (Inline for prototype, would move to style.css) -->
+    <style>
+        .recipe-hero {
+            position: relative;
+            padding: 180px 0 100px;
+            color: var(--color-gold);
+            text-align: center;
+            overflow: hidden;
+            background: var(--color-charcoal);
+        }
+
+        .recipe-hero__image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        .recipe-hero__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-hero__content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .recipe-hero__back-container {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: var(--space-lg);
+        }
+
+        .recipe-hero__back {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--color-cream);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s, transform 0.3s;
+            background: rgba(0, 0, 0, 0.3);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(4px);
+        }
+
+        .recipe-hero__back:hover {
+            opacity: 1;
+            transform: translateX(-4px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .recipe-hero__category {
+            display: block;
+            font-size: var(--text-sm);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: var(--space-ms);
+            color: var(--color-gold);
+        }
+
+        .recipe-hero__title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--color-cream);
+            margin-bottom: var(--space-lg);
+        }
+
+        .recipe-hero__meta {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            font-size: var(--text-base);
+            color: var(--color-cream);
+        }
+
+        .recipe-content {
+            padding: var(--space-4xl) 0;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4xl);
+        }
+
+        @media(min-width: 1024px) {
+            .recipe-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .recipe-intro {
+            font-size: var(--text-lg);
+            line-height: 1.8;
+            color: var(--color-charcoal);
+            margin-bottom: var(--space-3xl);
+            font-style: italic;
+        }
+
+        .recipe-section-title {
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            color: var(--color-brown-deep);
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--color-gold);
+        }
+
+        .step {
+            display: flex;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .step__number {
+            font-family: var(--font-display);
+            font-size: var(--text-3xl);
+            color: var(--color-gold);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .step__content h3 {
+            font-size: var(--text-lg);
+            color: var(--color-brown-deep);
+            margin-bottom: var(--space-xs);
+        }
+
+        .step__content p {
+            line-height: 1.7;
+            color: var(--color-charcoal-light);
+        }
+
+        .ingredients-card {
+            background: var(--color-white);
+            padding: var(--space-xl);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            /* Subtle border */
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredients-list li {
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--color-charcoal);
+            font-size: var(--text-base);
+        }
+
+        .ingredients-list li strong {
+            color: var(--color-brown-deep);
+            font-weight: 600;
+        }
+
+        .product-highlight {
+            border: 2px solid var(--color-gold);
+        }
+    </style>
+
+    <script src="js/main.js"></script>
+    <script src="js/shop.js"></script> <!-- Reusing shop js for cart functionality -->
+    <script>
+        // Dynamic back button based on referrer
+        document.addEventListener('DOMContentLoaded', function () {
+            const backLink = document.getElementById('backLink');
+            if (backLink) {
+                const referrer = document.referrer;
+                // Check if coming from homepage (index.html or just the domain root)
+                if (referrer.includes('index.html') || (referrer.endsWith('/') && !referrer.includes('ricette'))) {
+                    backLink.href = 'index.html#ricette';
+                    backLink.textContent = '← Torna alla Home';
+                }
+                // Default is already set to ricette.html
+            }
+        });
+    </script>
+</body>
+
+</html>

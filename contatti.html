@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contatta Riseria Capittini. Vieni a trovarci a Galliate (NO) o scrivici per informazioni sui nostri prodotti e visite al mulino storico.">
+    <title>Contatti | Riseria Capittini</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header header--light" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="nav__logo-image">
+            </a>
+            <button class="nav__toggle" id="navToggle" aria-label="Menu">
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+            </button>
+            <ul class="nav__menu" id="navMenu">
+                <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="prodotti.html" class="nav__link">Prodotti</a></li>
+                <li class="nav__item"><a href="ricette.html" class="nav__link">Ricette</a></li>
+                <li class="nav__item"><a href="contatti.html" class="nav__link nav__link--active">Contatti</a></li>
+                <li class="nav__item">
+                    <button class="nav__cart-btn" id="cartBtn" aria-label="Carrello">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 01-8 0"></path>
+                        </svg>
+                        <span class="nav__cart-count" id="cartCount">0</span>
+                        <span class="nav__cart-text">Carrello</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart" id="cart">
+        <div class="cart__overlay" id="cartOverlay"></div>
+        <div class="cart__sidebar">
+            <div class="cart__header">
+                <h2 class="cart__title">Il Tuo Carrello</h2>
+                <button class="cart__close" id="cartClose" aria-label="Chiudi carrello">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart__items" id="cartItems">
+                <!-- Cart items will be dynamically added here -->
+                <div class="cart__empty-msg">Il tuo carrello è vuoto</div>
+            </div>
+            <div class="cart__footer">
+                <div class="cart__total">
+                    <span>Totale:</span>
+                    <span class="cart__total-price" id="cartTotal">€0.00</span>
+                </div>
+                <a href="checkout.html" class="btn btn--primary btn--full">Procedi al Checkout</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Cart FAB -->
+    <button class="cart-fab" id="cartFab" aria-label="Carrello">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        <span class="cart-fab__count" id="cartFabCount">0</span>
+    </button>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <span class="section-eyebrow">Dove Siamo</span>
+                <h1 class="page-header__title">Vieni a Trovarci</h1>
+                <p class="page-header__subtitle">Siamo lieti di accogliervi nella nostra riseria storica.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" style="background: white; color: var(--color-charcoal);">
+            <div class="container">
+                <div class="contact__content">
+                    <div class="contact__info">
+                        <h2 class="contact__title" style="color: var(--color-brown-deep);">Contatti & Orari</h2>
+                        <p class="contact__text" style="color: var(--color-charcoal-light);">Vieni a scoprire la nostra
+                            riseria, visita il museo e
+                            assapora i nostri prodotti direttamente nel punto vendita aziendale.</p>
+
+                        <address class="contact__details">
+                            <div class="contact__detail">
+                                <span class="contact__label" style="color: var(--color-gold-dark);">Indirizzo</span>
+                                <p style="color: var(--color-charcoal);">Via Cesare Battisti<br>Regione
+                                    Montereggio<br>28066 Galliate (NO)</p>
+                            </div>
+                            <div class="contact__detail">
+                                <span class="contact__label" style="color: var(--color-gold-dark);">Orari</span>
+                                <p style="color: var(--color-charcoal);">Lun - Ven: 8:00 - 12:00 / 14:00 -
+                                    18:00<br>Sabato: 8:30 - 12:00<br>Domenica: Chiuso
+                                </p>
+                            </div>
+                            <div class="contact__detail">
+                                <span class="contact__label" style="color: var(--color-gold-dark);">Contatti</span>
+                                <p style="color: var(--color-charcoal);">Tel: +39 0321 861234<br>Email:
+                                    info@riseriacapettini.it</p>
+                            </div>
+                        </address>
+
+                        <div style="margin-top: 2rem;">
+                            <a href="mailto:info@riseriacapettini.it" class="btn btn--primary">Inviaci un'email</a>
+                            <a href="tel:+390321861234" class="btn btn--outline" style="margin-left: 1rem;">Chiamaci</a>
+                        </div>
+                    </div>
+                    <div class="contact__map">
+                        <div class="contact__map-placeholder">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4314.9581742362025!2d8.699278563458629!3d45.47173799361604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478658a4736ad125%3A0xfcbadbab4f93921f!2sRiseria%20Molino%20Capittini!5e0!3m2!1sit!2sit!4v1769017425525!5m2!1sit!2sit"
+                                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="footer__logo-image">
+                    <p class="footer__tagline">L'arte del riso dal 1881</p>
+                </div>
+                <nav class="footer__nav">
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Esplora</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="index.html#storia">La Nostra Storia</a></li>
+                            <li><a href="index.html#museo">Il Museo</a></li>
+                            <li><a href="prodotti.html">Prodotti</a></li>
+                            <li><a href="ricette.html">Ricette</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Informazioni</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#">Spedizioni</a></li>
+                            <li><a href="#">Termini e Condizioni</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </nav>
+                <div class="footer__social">
+                    <h4 class="footer__nav-title">Seguici</h4>
+                    <div class="footer__social-links">
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Riseria Capittini. Tutti i diritti riservati.</p>
+                <p class="footer__credits">Creato con passione nel cuore del Piemonte</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Init cart manually since we're on a new page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cart init logic is in main.js
+        });
+    </script>
+</body>
+
+</html>

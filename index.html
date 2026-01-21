@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Riseria Capittini - L'arte del riso dal 1881. Scopri la nostra tradizione di cinque generazioni, il nostro mulino storico e i nostri prodotti artigianali.">
+    <meta name="keywords" content="riseria, riso, Galliate, Novara, Capittini, tradizione, mulino, risotto">
+    <title>Riseria Capittini | L'arte del riso dal 1881</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="nav__logo-image">
+            </a>
+            <!-- ... navigation toggles etc ... -->
+            <button class="nav__toggle" id="navToggle" aria-label="Menu">
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+            </button>
+            <ul class="nav__menu" id="navMenu">
+                <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="prodotti.html" class="nav__link">Prodotti</a></li>
+                <li class="nav__item"><a href="ricette.html" class="nav__link">Ricette</a></li>
+                <li class="nav__item"><a href="contatti.html" class="nav__link">Contatti</a></li>
+                <li class="nav__item">
+                    <button class="nav__cart-btn" id="cartBtn" aria-label="Carrello">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 01-8 0"></path>
+                        </svg>
+                        <span class="nav__cart-count" id="cartCount">0</span>
+                        <span class="nav__cart-text">Carrello</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart" id="cart">
+        <div class="cart__overlay" id="cartOverlay"></div>
+        <div class="cart__sidebar">
+            <div class="cart__header">
+                <h2 class="cart__title">Il Tuo Carrello</h2>
+                <button class="cart__close" id="cartClose" aria-label="Chiudi carrello">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart__body" id="cartBody">
+                <div class="cart__empty" id="cartEmpty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg>
+                    <p>Il tuo carrello è vuoto</p>
+                    <span>Aggiungi i prodotti che desideri</span>
+                </div>
+                <div class="cart__items" id="cartItems"></div>
+            </div>
+            <div class="cart__footer" id="cartFooter">
+                <div class="cart__total">
+                    <span>Totale</span>
+                    <span class="cart__total-price" id="cartTotal">€0.00</span>
+                </div>
+                <a href="checkout.html" class="btn btn--primary cart__checkout">Procedi all'Ordine</a>
+                <p class="cart__note">Spedizione gratuita per ordini superiori a €50</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Cart FAB -->
+    <button class="cart-fab" id="cartFab" aria-label="Carrello">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        <span class="cart-fab__count" id="cartFabCount">0</span>
+    </button>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero__video-container">
+                <!-- Placeholder for video - replace src with actual video -->
+                <video class="hero__video" autoplay muted loop playsinline poster="assets/images/hero-poster.jpg">
+                    <source src="assets/videos/rice-fields.mp4" type="video/mp4">
+                </video>
+                <div class="hero__overlay"></div>
+            </div>
+            <div class="hero__content">
+                <span class="hero__eyebrow animate-fade-up">Dal 1881 • Galliate, Novara</span>
+                <h1 class="hero__title animate-fade-up">L'Arte del Riso<br><em>dal 1881</em></h1>
+                <p class="hero__subtitle animate-fade-up">Cinque generazioni di passione. Dalla risaia alla tavola,
+                    senza compromessi.</p>
+                <div class="hero__cta animate-fade-up">
+                    <a href="#prodotti" class="btn btn--outline-light">Scopri i Prodotti</a>
+                    <a href="#storia" class="btn btn--primary">La Nostra Storia</a>
+                </div>
+            </div>
+            <a href="#intro" class="hero__scroll-indicator">
+                <span class="hero__scroll-text">Scopri</span>
+                <div class="hero__scroll-line"></div>
+            </a>
+        </section>
+
+        <!-- Introduction -->
+        <section class="intro" id="intro">
+            <div class="container">
+                <div class="intro__content">
+                    <span class="section-eyebrow animate-on-scroll">Riseria Capittini</span>
+                    <h2 class="intro__title animate-on-scroll">Tradizione e Qualità<br>da oltre 140 anni</h2>
+                    <p class="intro__text animate-on-scroll">Fondata nel 1881 da Giuseppe Capittini come mulino e
+                        produttore di olio, la nostra azienda ha attraversato la storia evolvendosi in una moderna
+                        riseria. Oggi, giunti alla quinta generazione, uniamo macchinari sofisticati alla cura
+                        artigianale di un tempo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section (Moved for Conversion) -->
+        <section class="products" id="prodotti">
+            <div class="container">
+                <div class="products__header">
+                    <span class="section-eyebrow animate-on-scroll">I Nostri Prodotti</span>
+                    <h2 class="products__title animate-on-scroll">Qualità senza compromessi</h2>
+                    <p class="products__subtitle animate-on-scroll">Dalla selezione delle migliori varietà alla
+                        lavorazione artigianale, ogni nostro prodotto è una promessa di eccellenza.</p>
+                </div>
+
+                <div class="shop__grid">
+                    <!-- Riso Carnaroli -->
+                    <article class="shop-card animate-on-scroll" data-category="riso">
+                        <div class="shop-card__image">
+                            <img src="assets/images/product-carnaroli-1kg.jpg" alt="Riso Carnaroli">
+                            <span class="shop-card__badge">Bestseller</span>
+                        </div>
+                        <div class="shop-card__content">
+                            <span class="shop-card__category">Riso Premium</span>
+                            <h3 class="shop-card__title">Carnaroli</h3>
+                            <p class="shop-card__description">Il re dei risi, perfetto per risotti cremosi che
+                                mantengono la cottura.</p>
+
+                            <div class="shop-card__options">
+                                <label class="shop-card__label">Formato</label>
+                                <div class="shop-card__formats">
+                                    <button class="shop-card__format active" data-price="8.50" data-format="1kg">1
+                                        kg</button>
+                                    <button class="shop-card__format" data-price="12.00" data-format="1.5kg">1.5
+                                        kg</button>
+                                    <button class="shop-card__format" data-price="38.00" data-format="5kg">5 kg</button>
+                                </div>
+                            </div>
+
+                            <div class="shop-card__footer">
+                                <div class="shop-card__price-qty">
+                                    <span class="shop-card__price">€<span class="price-value">8.50</span></span>
+                                    <div class="shop-card__qty">
+                                        <button class="shop-card__qty-btn minus">−</button>
+                                        <input type="number" class="shop-card__qty-input" value="1" min="1" max="99">
+                                        <button class="shop-card__qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <button class="shop-card__add" data-id="carnaroli" data-name="Riso Carnaroli">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Riso Arborio -->
+                    <article class="shop-card animate-on-scroll" data-category="riso">
+                        <div class="shop-card__image">
+                            <img src="assets/images/product-arborio-1kg.jpg" alt="Riso Arborio">
+                        </div>
+                        <div class="shop-card__content">
+                            <span class="shop-card__category">Riso Classico</span>
+                            <h3 class="shop-card__title">Arborio</h3>
+                            <p class="shop-card__description">Chicchi grandi e perlati, ideali per risotti ricchi e
+                                minestre.</p>
+
+                            <div class="shop-card__options">
+                                <label class="shop-card__label">Formato</label>
+                                <div class="shop-card__formats">
+                                    <button class="shop-card__format active" data-price="7.50" data-format="1kg">1
+                                        kg</button>
+                                    <button class="shop-card__format" data-price="10.50" data-format="1.5kg">1.5
+                                        kg</button>
+                                    <button class="shop-card__format" data-price="34.00" data-format="5kg">5 kg</button>
+                                </div>
+                            </div>
+
+                            <div class="shop-card__footer">
+                                <div class="shop-card__price-qty">
+                                    <span class="shop-card__price">€<span class="price-value">7.50</span></span>
+                                    <div class="shop-card__qty">
+                                        <button class="shop-card__qty-btn minus">−</button>
+                                        <input type="number" class="shop-card__qty-input" value="1" min="1" max="99">
+                                        <button class="shop-card__qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <button class="shop-card__add" data-id="arborio" data-name="Riso Arborio">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Riso Vialone Nano -->
+                    <article class="shop-card animate-on-scroll" data-category="riso">
+                        <div class="shop-card__image">
+                            <img src="assets/images/product-vialone-1kg.jpg" alt="Riso Vialone Nano">
+                        </div>
+                        <div class="shop-card__content">
+                            <span class="shop-card__category">Riso Pregiato</span>
+                            <h3 class="shop-card__title">Vialone Nano</h3>
+                            <p class="shop-card__description">La scelta dei grandi chef per risotti all'onda, cremosi e
+                                avvolgenti.</p>
+
+                            <div class="shop-card__options">
+                                <label class="shop-card__label">Formato</label>
+                                <div class="shop-card__formats">
+                                    <button class="shop-card__format active" data-price="9.00" data-format="1kg">1
+                                        kg</button>
+                                    <button class="shop-card__format" data-price="12.50" data-format="1.5kg">1.5
+                                        kg</button>
+                                    <button class="shop-card__format" data-price="40.00" data-format="5kg">5 kg</button>
+                                </div>
+                            </div>
+
+                            <div class="shop-card__footer">
+                                <div class="shop-card__price-qty">
+                                    <span class="shop-card__price">€<span class="price-value">9.00</span></span>
+                                    <div class="shop-card__qty">
+                                        <button class="shop-card__qty-btn minus">−</button>
+                                        <input type="number" class="shop-card__qty-input" value="1" min="1" max="99">
+                                        <button class="shop-card__qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <button class="shop-card__add" data-id="vialone-nano" data-name="Riso Vialone Nano">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Biscotti di Riso -->
+                    <article class="shop-card animate-on-scroll" data-category="biscotti">
+                        <div class="shop-card__image">
+                            <img src="assets/images/product-biscotti.jpg" alt="Biscotti di Riso">
+                            <span class="shop-card__badge shop-card__badge--new">Novità</span>
+                        </div>
+                        <div class="shop-card__content">
+                            <span class="shop-card__category">Dolci Artigianali</span>
+                            <h3 class="shop-card__title">Biscotti di Riso</h3>
+                            <p class="shop-card__description">Friabili e delicati, preparati con farina di riso e
+                                ingredienti naturali.</p>
+
+                            <div class="shop-card__options">
+                                <label class="shop-card__label">Formato</label>
+                                <div class="shop-card__formats">
+                                    <button class="shop-card__format active" data-price="5.90" data-format="250g">250
+                                        g</button>
+                                    <button class="shop-card__format" data-price="9.90" data-format="500g">500
+                                        g</button>
+                                </div>
+                            </div>
+
+                            <div class="shop-card__footer">
+                                <div class="shop-card__price-qty">
+                                    <span class="shop-card__price">€<span class="price-value">5.90</span></span>
+                                    <div class="shop-card__qty">
+                                        <button class="shop-card__qty-btn minus">−</button>
+                                        <input type="number" class="shop-card__qty-input" value="1" min="1" max="99">
+                                        <button class="shop-card__qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <button class="shop-card__add" data-id="biscotti-classici" data-name="Biscotti di Riso">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Risotto ai Porcini -->
+                    <article class="shop-card animate-on-scroll" data-category="pronti">
+                        <div class="shop-card__image">
+                            <img src="assets/images/product-risotto-funghi.jpg" alt="Risotto ai Porcini">
+                        </div>
+                        <div class="shop-card__content">
+                            <span class="shop-card__category">Pronti da Gustare</span>
+                            <h3 class="shop-card__title">Risotto ai Porcini</h3>
+                            <p class="shop-card__description">Pronto in 15 minuti. Con funghi porcini selezionati e erbe
+                                aromatiche.</p>
+
+                            <div class="shop-card__options">
+                                <label class="shop-card__label">Porzioni</label>
+                                <div class="shop-card__formats">
+                                    <button class="shop-card__format active" data-price="6.90" data-format="2p">2
+                                        porzioni</button>
+                                    <button class="shop-card__format" data-price="11.90" data-format="4p">4
+                                        porzioni</button>
+                                </div>
+                            </div>
+
+                            <div class="shop-card__footer">
+                                <div class="shop-card__price-qty">
+                                    <span class="shop-card__price">€<span class="price-value">6.90</span></span>
+                                    <div class="shop-card__qty">
+                                        <button class="shop-card__qty-btn minus">−</button>
+                                        <input type="number" class="shop-card__qty-input" value="1" min="1" max="99">
+                                        <button class="shop-card__qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <button class="shop-card__add" data-id="risotto-porcini" data-name="Risotto ai Porcini">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Risotto allo Zafferano -->
+                    <article class="shop-card animate-on-scroll" data-category="pronti">
+                        <div class="shop-card__image">
+                            <img src="assets/images/product-risotto-zafferano.jpg" alt="Risotto allo Zafferano">
+                        </div>
+                        <div class="shop-card__content">
+                            <span class="shop-card__category">Pronti da Gustare</span>
+                            <h3 class="shop-card__title">Risotto allo Zafferano</h3>
+                            <p class="shop-card__description">La tradizione milanese in versione pronta, con vero
+                                zafferano.</p>
+
+                            <div class="shop-card__options">
+                                <label class="shop-card__label">Porzioni</label>
+                                <div class="shop-card__formats">
+                                    <button class="shop-card__format active" data-price="6.90" data-format="2p">2
+                                        porzioni</button>
+                                    <button class="shop-card__format" data-price="11.90" data-format="4p">4
+                                        porzioni</button>
+                                </div>
+                            </div>
+
+                            <div class="shop-card__footer">
+                                <div class="shop-card__price-qty">
+                                    <span class="shop-card__price">€<span class="price-value">6.90</span></span>
+                                    <div class="shop-card__qty">
+                                        <button class="shop-card__qty-btn minus">−</button>
+                                        <input type="number" class="shop-card__qty-input" value="1" min="1" max="99">
+                                        <button class="shop-card__qty-btn plus">+</button>
+                                    </div>
+                                </div>
+                                <button class="shop-card__add" data-id="risotto-zafferano"
+                                    data-name="Risotto allo Zafferano">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="products__cta">
+                    <a href="prodotti.html" class="btn btn--outline">Vedi tutti i prodotti →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recipes Section (Moved for Engagement) -->
+        <section class="recipes" id="ricette">
+            <div class="container">
+                <div class="recipes__header">
+                    <span class="section-eyebrow animate-on-scroll">Le Nostre Ricette</span>
+                    <h2 class="recipes__title animate-on-scroll">Ispirazioni dalla nostra cucina</h2>
+                    <p class="recipes__subtitle animate-on-scroll">Ricette tramandate di generazione in generazione, per
+                        portare sulla vostra tavola il gusto autentico del Piemonte.</p>
+                </div>
+
+                <div class="recipes__masonry">
+                    <article class="recipe-card recipe-card--featured animate-on-scroll">
+                        <div class="recipe-card__image">
+                            <img src="assets/images/recipe-risotto-classico.jpg" alt="Risotto alla Milanese">
+                        </div>
+                        <div class="recipe-card__content">
+                            <span class="recipe-card__time">25 min</span>
+                            <h3 class="recipe-card__title">Risotto alla Milanese</h3>
+                            <p class="recipe-card__excerpt">Il classico risotto allo zafferano, cremoso e dorato come
+                                vuole la tradizione lombarda.</p>
+                            <a href="ricetta-dettaglio.html" class="recipe-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-card animate-on-scroll">
+                        <div class="recipe-card__image">
+                            <img src="assets/images/recipe-panissa.jpg" alt="Panissa Vercellese">
+                        </div>
+                        <div class="recipe-card__content">
+                            <span class="recipe-card__time">40 min</span>
+                            <h3 class="recipe-card__title">Panissa Vercellese</h3>
+                            <p class="recipe-card__excerpt">Il piatto simbolo delle risaie piemontesi, con fagioli e
+                                salame della duja.</p>
+                            <a href="#" class="recipe-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-card animate-on-scroll">
+                        <div class="recipe-card__image">
+                            <img src="assets/images/recipe-arancini.jpg" alt="Arancini di Riso">
+                        </div>
+                        <div class="recipe-card__content">
+                            <span class="recipe-card__time">1 ora</span>
+                            <h3 class="recipe-card__title">Arancini Dorati</h3>
+                            <p class="recipe-card__excerpt">Croccanti fuori, morbidi dentro. Il street food italiano per
+                                eccellenza.</p>
+                            <a href="#" class="recipe-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-card animate-on-scroll">
+                        <div class="recipe-card__image">
+                            <img src="assets/images/recipe-insalata-riso.jpg" alt="Insalata di Riso Estiva">
+                        </div>
+                        <div class="recipe-card__content">
+                            <span class="recipe-card__time">30 min</span>
+                            <h3 class="recipe-card__title">Insalata di Riso</h3>
+                            <p class="recipe-card__excerpt">Fresca e colorata, perfetta per le giornate estive e i
+                                picnic in famiglia.</p>
+                            <a href="#" class="recipe-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-card animate-on-scroll">
+                        <div class="recipe-card__image">
+                            <img src="assets/images/recipe-torta-riso.jpg" alt="Torta di Riso">
+                        </div>
+                        <div class="recipe-card__content">
+                            <span class="recipe-card__time">1 ora</span>
+                            <h3 class="recipe-card__title">Torta di Riso</h3>
+                            <p class="recipe-card__excerpt">Un dolce della tradizione emiliana, morbido e profumato al
+                                limone.</p>
+                            <a href="#" class="recipe-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="recipes__cta">
+                    <a href="ricette.html" class="btn btn--outline">Tutte le ricette →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history" id="storia">
+            <div class="container">
+                <div class="history__header">
+                    <span class="section-eyebrow animate-on-scroll">La Nostra Storia</span>
+                    <h2 class="history__title animate-on-scroll">Cinque generazioni,<br>una sola missione</h2>
+                    <p class="history__subtitle animate-on-scroll">Dalla macinazione del grano alla pilatura del riso:
+                        un percorso iniziato più di un secolo fa.</p>
+                </div>
+
+                <div class="history__timeline animate-on-scroll">
+                    <div class="history__timeline-line"></div>
+                    <div class="history__milestone" data-year="1881">
+                        <div class="history__milestone-dot"></div>
+                        <div class="history__milestone-content">
+                            <span class="history__milestone-year">1881</span>
+                            <h3 class="history__milestone-title">Le Origini</h3>
+                            <p>Giuseppe Capittini fonda l'attività: un mulino a palmenti per cereali e produzione di
+                                olio di semi.</p>
+                        </div>
+                    </div>
+                    <div class="history__milestone" data-year="1940">
+                        <div class="history__milestone-dot"></div>
+                        <div class="history__milestone-content">
+                            <span class="history__milestone-year">1940s</span>
+                            <h3 class="history__milestone-title">La Svolta</h3>
+                            <p>Durante la guerra, i fratelli Pietro, Valentino e Livio avviano l'attività di pilatura
+                                del riso.</p>
+                        </div>
+                    </div>
+                    <div class="history__milestone" data-year="oggi">
+                        <div class="history__milestone-dot history__milestone-dot--active"></div>
+                        <div class="history__milestone-content">
+                            <span class="history__milestone-year">Oggi</span>
+                            <h3 class="history__milestone-title">5ª Generazione</h3>
+                            <p>Tecnologia avanzata e selezione ottica, mantenendo la genuinità senza conservanti.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history__stats animate-on-scroll">
+                    <div class="history__stat">
+                        <span class="history__stat-number">1881</span>
+                        <span class="history__stat-label">Anno di Fondazione</span>
+                    </div>
+                    <div class="history__stat">
+                        <span class="history__stat-number">5</span>
+                        <span class="history__stat-label">Generazioni</span>
+                    </div>
+                    <div class="history__stat">
+                        <span class="history__stat-number">100%</span>
+                        <span class="history__stat-label">Naturale</span>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Lavorazione Section -->
+        <section class="process" id="lavorazione">
+            <div class="container">
+                <div class="process__header">
+                    <span class="section-eyebrow animate-on-scroll">La Lavorazione</span>
+                    <h2 class="process__title animate-on-scroll">Dal chicco grezzo<br>all'eccellenza</h2>
+                    <p class="process__subtitle animate-on-scroll">Il percorso del nostro riso: cura, tecnologia e
+                        rispetto per la materia prima.</p>
+                </div>
+
+                <div class="process__steps">
+                    <div class="process__step animate-on-scroll">
+                        <div class="process__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="process__step-title">1. Sbramatura</h3>
+                        <p class="process__step-desc">Asportazione della "lolla" (rivestimento) mediante sbramino a
+                            rulli. Si ottiene il riso semigreggio o integrale.</p>
+                    </div>
+
+                    <div class="process__step animate-on-scroll">
+                        <div class="process__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="process__step-title">2. Raffinatura</h3>
+                        <p class="process__step-desc">Il riso viene sbiancato dolcemente attraverso superfici abrasive
+                            rotanti, raggiungendo il colore perlato.</p>
+                    </div>
+
+                    <div class="process__step animate-on-scroll">
+                        <div class="process__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2v20"></path>
+                                <path d="M20 20L4 4"></path>
+                                <path d="M4 20L20 4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="process__step-title">3. Selezione Ottica</h3>
+                        <p class="process__step-desc">Una macchina a fibre ottiche scarta ogni chicco imperfetto,
+                            garantendo purità assoluta senza conservanti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Museum Section - Horizontal Scroll -->
+        <section class="museum" id="museo">
+            <div class="museum__header container">
+                <span class="section-eyebrow animate-on-scroll">Il Museo</span>
+                <h2 class="museum__title animate-on-scroll">Un viaggio nel tempo</h2>
+                <p class="museum__subtitle animate-on-scroll">Esplora la nostra collezione di macchinari storici,
+                    perfettamente conservati, che raccontano l'evoluzione della lavorazione del riso.</p>
+            </div>
+            <div class="museum__gallery-wrapper">
+                <div class="museum__gallery" id="museumGallery">
+                    <article class="museum__item">
+                        <div class="museum__item-image">
+                            <img src="assets/images/museum-1.jpg"
+                                alt="Antica mola in pietra per la brillatura del riso">
+                        </div>
+                        <div class="museum__item-content">
+                            <span class="museum__item-year">1890</span>
+                            <h3 class="museum__item-title">La Mola in Pietra</h3>
+                            <p class="museum__item-text">Utilizzata per la brillatura del riso, questa mola originale è
+                                ancora oggi perfettamente funzionante.</p>
+                        </div>
+                    </article>
+                    <article class="museum__item">
+                        <div class="museum__item-image">
+                            <img src="assets/images/museum-2.jpg" alt="Bilancia a stadera d'epoca">
+                        </div>
+                        <div class="museum__item-content">
+                            <span class="museum__item-year">1905</span>
+                            <h3 class="museum__item-title">La Stadera</h3>
+                            <p class="museum__item-text">Una bilancia a stadera utilizzata per pesare i sacchi di riso
+                                prima della vendita ai mercati.</p>
+                        </div>
+                    </article>
+                    <article class="museum__item">
+                        <div class="museum__item-image">
+                            <img src="assets/images/museum-3.jpg" alt="Setaccio rotante per la selezione del riso">
+                        </div>
+                        <div class="museum__item-content">
+                            <span class="museum__item-year">1925</span>
+                            <h3 class="museum__item-title">Il Setaccio Rotante</h3>
+                            <p class="museum__item-text">Questo ingegnoso macchinario separava i chicchi per dimensione,
+                                garantendo una qualità uniforme.</p>
+                        </div>
+                    </article>
+                    <article class="museum__item">
+                        <div class="museum__item-image">
+                            <img src="assets/images/museum-4.jpg" alt="Insaccatrice manuale d'epoca">
+                        </div>
+                        <div class="museum__item-content">
+                            <span class="museum__item-year">1940</span>
+                            <h3 class="museum__item-title">L'Insaccatrice</h3>
+                            <p class="museum__item-text">Una macchina per il confezionamento manuale, capace di riempire
+                                fino a 50 sacchi all'ora.</p>
+                        </div>
+                    </article>
+                    <article class="museum__item">
+                        <div class="museum__item-image">
+                            <img src="assets/images/museum-5.jpg" alt="Camera di essiccazione originale">
+                        </div>
+                        <div class="museum__item-content">
+                            <span class="museum__item-year">1960</span>
+                            <h3 class="museum__item-title">L'Essiccatoio</h3>
+                            <p class="museum__item-text">La camera di essiccazione che permetteva di preparare il riso
+                                per la conservazione a lungo termine.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="museum__cta container">
+                <a href="#contatti" class="btn btn--primary">Prenota una Visita</a>
+            </div>
+        </section>
+
+        <!-- Contact/Footer Section -->
+        <section class="contact" id="contatti">
+            <div class="container">
+                <div class="contact__content">
+                    <div class="contact__info">
+                        <span class="section-eyebrow animate-on-scroll">Vieni a Trovarci</span>
+                        <h2 class="contact__title animate-on-scroll">La porta è sempre aperta</h2>
+                        <p class="contact__text animate-on-scroll">Vieni a scoprire la nostra riseria, visita il museo e
+                            assapora i nostri prodotti direttamente nel punto vendita aziendale.</p>
+
+                        <address class="contact__details animate-on-scroll">
+                            <div class="contact__detail">
+                                <span class="contact__label">Indirizzo</span>
+                                <p>Via Cesare Battisti<br>Regione Montereggio<br>28066 Galliate (NO)</p>
+                            </div>
+                            <div class="contact__detail">
+                                <span class="contact__label">Orari</span>
+                                <p>Lun - Ven: 8:00 - 12:00 / 14:00 - 18:00<br>Sabato: 8:30 - 12:00<br>Domenica: Chiuso
+                                </p>
+                            </div>
+                            <div class="contact__detail">
+                                <span class="contact__label">Contatti</span>
+                                <p>Tel: +39 0321 861234<br>Email: info@riseriacapettini.it</p>
+                            </div>
+                        </address>
+                    </div>
+                    <div class="contact__map animate-on-scroll">
+                        <div class="contact__map-placeholder">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4314.9581742362025!2d8.699278563458629!3d45.47173799361604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478658a4736ad125%3A0xfcbadbab4f93921f!2sRiseria%20Molino%20Capittini!5e0!3m2!1sit!2sit!4v1769017425525!5m2!1sit!2sit"
+                                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="footer__logo-image">
+                    <p class="footer__tagline">L'arte del riso dal 1881</p>
+                </div>
+                <nav class="footer__nav">
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Esplora</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#storia">La Nostra Storia</a></li>
+                            <li><a href="#museo">Il Museo</a></li>
+                            <li><a href="#prodotti">Prodotti</a></li>
+                            <li><a href="#ricette">Ricette</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Informazioni</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#">Spedizioni</a></li>
+                            <li><a href="#">Termini e Condizioni</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </nav>
+                <div class="footer__social">
+                    <h4 class="footer__nav-title">Seguici</h4>
+                    <div class="footer__social-links">
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Riseria Capittini. Tutti i diritti riservati.</p>
+                <p class="footer__credits">Creato con passione nel cuore del Piemonte</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/shop.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

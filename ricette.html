@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ricette tradizionali con il riso della Riseria Capittini. Risotti, arancini, insalate e dolci.">
+    <title>Le Nostre Ricette | Riseria Capittini</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header header--light" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="nav__logo-image">
+            </a>
+            <button class="nav__toggle" id="navToggle" aria-label="Menu">
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+            </button>
+            <ul class="nav__menu" id="navMenu">
+                <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="prodotti.html" class="nav__link">Prodotti</a></li>
+                <li class="nav__item"><a href="ricette.html" class="nav__link nav__link--active">Ricette</a></li>
+                <li class="nav__item"><a href="contatti.html" class="nav__link">Contatti</a></li>
+                <li class="nav__item">
+                    <button class="nav__cart-btn" id="cartBtn" aria-label="Carrello">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 01-8 0"></path>
+                        </svg>
+                        <span class="nav__cart-count" id="cartCount">0</span>
+                        <span class="nav__cart-text">Carrello</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart" id="cart">
+        <div class="cart__overlay" id="cartOverlay"></div>
+        <div class="cart__sidebar">
+            <div class="cart__header">
+                <h2 class="cart__title">Il Tuo Carrello</h2>
+                <button class="cart__close" id="cartClose" aria-label="Chiudi carrello">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart__body" id="cartBody">
+                <div class="cart__empty" id="cartEmpty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg>
+                    <p>Il tuo carrello è vuoto</p>
+                    <span>Aggiungi i prodotti che desideri</span>
+                </div>
+                <div class="cart__items" id="cartItems"></div>
+            </div>
+            <div class="cart__footer" id="cartFooter">
+                <div class="cart__total">
+                    <span>Totale</span>
+                    <span class="cart__total-price" id="cartTotal">€0.00</span>
+                </div>
+                <a href="checkout.html" class="btn btn--primary cart__checkout">Procedi all'Ordine</a>
+                <p class="cart__note">Spedizione gratuita per ordini superiori a €50</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Cart FAB -->
+    <button class="cart-fab" id="cartFab" aria-label="Carrello">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        <span class="cart-fab__count" id="cartFabCount">0</span>
+    </button>
+
+    <main class="page-recipes">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <span class="section-eyebrow">La Nostra Cucina</span>
+                <h1 class="page-header__title">Le Ricette</h1>
+                <p class="page-header__subtitle">Ricette tramandate di generazione in generazione, per portare il gusto
+                    autentico del Piemonte sulla vostra tavola.</p>
+            </div>
+        </section>
+
+        <!-- Recipe Filters -->
+        <section class="recipes-page">
+            <div class="container">
+                <div class="recipes-page__filters">
+                    <button class="recipes-page__filter active" data-category="all">Tutte</button>
+                    <button class="recipes-page__filter" data-category="risotti">Risotti</button>
+                    <button class="recipes-page__filter" data-category="primi">Altri Primi</button>
+                    <button class="recipes-page__filter" data-category="contorni">Contorni</button>
+                    <button class="recipes-page__filter" data-category="dolci">Dolci</button>
+                </div>
+
+                <!-- Recipes Grid -->
+                <div class="recipes-page__grid" id="recipesGrid">
+
+                    <!-- RISOTTI -->
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-classico.jpg" alt="Risotto alla Milanese">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 25 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto alla Milanese</h3>
+                            <p class="recipe-page-card__excerpt">Il classico risotto allo zafferano, cremoso e dorato.
+                            </p>
+                            <a href="ricetta-dettaglio.html" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-panissa.jpg" alt="Panissa Vercellese">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 40 min</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Panissa Vercellese</h3>
+                            <p class="recipe-page-card__excerpt">Il piatto simbolo delle risaie piemontesi.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-funghi.jpg" alt="Risotto ai Funghi Porcini">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 30 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto ai Funghi Porcini</h3>
+                            <p class="recipe-page-card__excerpt">Cremoso e profumato, con porcini freschi o secchi.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-asparagi.jpg" alt="Risotto agli Asparagi">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 25 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto agli Asparagi</h3>
+                            <p class="recipe-page-card__excerpt">Delicato e primaverile, con punte verdi croccanti.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-zucca.jpg" alt="Risotto alla Zucca">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 35 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto alla Zucca</h3>
+                            <p class="recipe-page-card__excerpt">Dolce e vellutato, perfetto per l'autunno.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-radicchio.jpg" alt="Risotto al Radicchio">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 30 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto al Radicchio</h3>
+                            <p class="recipe-page-card__excerpt">Amaro e sofisticato con radicchio rosso di Treviso.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-mare.jpg" alt="Risotto ai Frutti di Mare">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 45 min</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto ai Frutti di Mare</h3>
+                            <p class="recipe-page-card__excerpt">Sapore di mare con cozze, vongole e gamberi.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-limone.jpg" alt="Risotto al Limone">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 20 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto al Limone</h3>
+                            <p class="recipe-page-card__excerpt">Fresco e leggero, ideale per l'estate.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-tartufo.jpg" alt="Risotto al Tartufo">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 30 min</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto al Tartufo</h3>
+                            <p class="recipe-page-card__excerpt">Lussuoso e profumato, per occasioni speciali.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="risotti">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-risotto-gorgonzola.jpg" alt="Risotto al Gorgonzola">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 25 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risotto al Gorgonzola</h3>
+                            <p class="recipe-page-card__excerpt">Cremoso e saporito con noci tostate.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <!-- ALTRI PRIMI -->
+                    <article class="recipe-page-card" data-category="primi">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-arancini.jpg" alt="Arancini di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 1 ora</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Arancini Dorati</h3>
+                            <p class="recipe-page-card__excerpt">Croccanti fuori, morbidi dentro. Street food italiano.
+                            </p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="primi">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-suppli.jpg" alt="Supplì al Telefono">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 45 min</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Supplì al Telefono</h3>
+                            <p class="recipe-page-card__excerpt">La versione romana con mozzarella filante.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="primi">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-timballo.jpg" alt="Timballo di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 1.5 ore</span>
+                                <span class="recipe-page-card__difficulty">●●● Difficile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Timballo di Riso</h3>
+                            <p class="recipe-page-card__excerpt">Elegante e scenografico, perfetto per le feste.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="primi">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-minestra.jpg" alt="Minestra di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 40 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Minestra di Riso e Patate</h3>
+                            <p class="recipe-page-card__excerpt">Comfort food della nonna, caldo e nutriente.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="primi">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-riso-latte.jpg" alt="Riso e Latte">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 25 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Riso e Latte</h3>
+                            <p class="recipe-page-card__excerpt">Piatto semplice della tradizione contadina.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <!-- CONTORNI -->
+                    <article class="recipe-page-card" data-category="contorni">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-insalata.jpg" alt="Insalata di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 30 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Insalata di Riso</h3>
+                            <p class="recipe-page-card__excerpt">Fresca e colorata, perfetta per l'estate.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="contorni">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-riso-piselli.jpg" alt="Risi e Bisi">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 30 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Risi e Bisi</h3>
+                            <p class="recipe-page-card__excerpt">Il classico veneto tra risotto e minestra.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="contorni">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-riso-pomodoro.jpg" alt="Riso al Pomodoro">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 20 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Riso al Pomodoro</h3>
+                            <p class="recipe-page-card__excerpt">Semplice e gustoso, come lo faceva la mamma.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="contorni">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-riso-vapore.jpg" alt="Riso al Vapore">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 15 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Riso al Vapore Perfetto</h3>
+                            <p class="recipe-page-card__excerpt">La tecnica per un riso sempre perfetto.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="contorni">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-riso-curry.jpg" alt="Riso al Curry">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 25 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Riso al Curry</h3>
+                            <p class="recipe-page-card__excerpt">Speziato e aromatico, ispirazione orientale.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <!-- DOLCI -->
+                    <article class="recipe-page-card" data-category="dolci">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-torta.jpg" alt="Torta di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 1 ora</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Torta di Riso</h3>
+                            <p class="recipe-page-card__excerpt">Un dolce della tradizione, morbido e profumato.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="dolci">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-budino.jpg" alt="Budino di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 40 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Budino di Riso</h3>
+                            <p class="recipe-page-card__excerpt">Cremoso e delicato con vaniglia e cannella.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="dolci">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-frittelle.jpg" alt="Frittelle di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 45 min</span>
+                                <span class="recipe-page-card__difficulty">●● Media</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Frittelle di Riso</h3>
+                            <p class="recipe-page-card__excerpt">Dolce tipico di Carnevale e San Giuseppe.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="dolci">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-riso-latte-dolce.jpg" alt="Riso al Latte Dolce">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 30 min</span>
+                                <span class="recipe-page-card__difficulty">● Facile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Riso al Latte Dolce</h3>
+                            <p class="recipe-page-card__excerpt">Il comfort food per eccellenza della nonna.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                    <article class="recipe-page-card" data-category="dolci">
+                        <div class="recipe-page-card__image">
+                            <img src="assets/images/recipe-crostata-riso.jpg" alt="Crostata di Riso">
+                        </div>
+                        <div class="recipe-page-card__content">
+                            <div class="recipe-page-card__meta">
+                                <span class="recipe-page-card__time">⏱ 1.5 ore</span>
+                                <span class="recipe-page-card__difficulty">●●● Difficile</span>
+                            </div>
+                            <h3 class="recipe-page-card__title">Crostata di Riso</h3>
+                            <p class="recipe-page-card__excerpt">Base friabile con crema di riso profumata.</p>
+                            <a href="#" class="recipe-page-card__link">Scopri la ricetta →</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <img src="assets/icons/capettini.svg" alt="Riseria Capittini" class="footer__logo-image">
+                    <p class="footer__tagline">L'arte del riso dal 1881</p>
+                </div>
+                <nav class="footer__nav">
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Esplora</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="index.html#storia">La Nostra Storia</a></li>
+                            <li><a href="index.html#museo">Il Museo</a></li>
+                            <li><a href="prodotti.html">Prodotti</a></li>
+                            <li><a href="ricette.html">Ricette</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Informazioni</h4>
+                        <ul class="footer__nav-list">
+                            <li><a href="#">Spedizioni</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Riseria Capittini. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/recipes.js"></script>
+</body>
+
+</html>
