@@ -164,12 +164,18 @@ address {
 .animate-on-scroll {
     opacity: 0;
     transform: translateY(30px);
+    -webkit-transform: translateY(30px);
     transition: opacity 0.8s ease, transform 0.8s ease;
+    -webkit-transition: opacity 0.8s ease, -webkit-transform 0.8s ease;
+    will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .animate-on-scroll.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translate3d(0, 0, 0);
+    -webkit-transform: translateY(0) translate3d(0, 0, 0);
 }
 
 .animate-fade-up {
@@ -1121,6 +1127,26 @@ address {
     color: rgba(250, 246, 241, 0.7);
     text-transform: uppercase;
     letter-spacing: 0.1em;
+}
+
+/* Mobile stats layout - prevent horizontal overflow */
+@media (max-width: 767px) {
+    .history__stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+    }
+
+    .history__stat:last-child {
+        grid-column: span 2;
+    }
+
+    .history__stat {
+        padding: var(--space-md);
+    }
+
+    .history__stat-number {
+        font-size: var(--text-3xl);
+    }
 }
 
 /* ============================================
