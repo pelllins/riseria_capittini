@@ -163,19 +163,12 @@ address {
 /* Animation Classes */
 .animate-on-scroll {
     opacity: 0;
-    transform: translateY(30px);
-    -webkit-transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    -webkit-transition: opacity 0.8s ease, -webkit-transform 0.8s ease;
-    will-change: transform, opacity;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+    transition: opacity 0.3s ease;
+    -webkit-transition: opacity 0.3s ease;
 }
 
 .animate-on-scroll.visible {
     opacity: 1;
-    transform: translateY(0) translate3d(0, 0, 0);
-    -webkit-transform: translateY(0) translate3d(0, 0, 0);
 }
 
 .animate-fade-up {

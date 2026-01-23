@@ -430,11 +430,7 @@ function initScrollAnimations() {
         });
     }, observerOptions);
 
-    animatedElements.forEach((el, index) => {
-        const siblings = el.parentElement.querySelectorAll('.animate-on-scroll');
-        const siblingIndex = Array.from(siblings).indexOf(el);
-        el.style.transitionDelay = `${siblingIndex * 0.1}s`;
-
+    animatedElements.forEach((el) => {
         observer.observe(el);
     });
 }
