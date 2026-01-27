@@ -1027,10 +1027,6 @@ address {
     transition: transform var(--transition-base), background var(--transition-base);
 }
 
-.history__milestone:hover .history__milestone-content {
-    transform: translateX(8px);
-    background: rgba(255, 255, 255, 0.08);
-}
 
 .history__milestone-year {
     display: inline-block;
@@ -1086,9 +1082,6 @@ address {
         margin-bottom: var(--space-lg);
     }
 
-    .history__milestone:hover .history__milestone-content {
-        transform: translateY(-8px);
-    }
 }
 
 /* Stats */
@@ -1147,19 +1140,20 @@ address {
    ============================================ */
 .museum {
     background: var(--color-cream);
-    padding: var(--space-5xl) 0;
+    padding: var(--space-3xl) 0;
     overflow: hidden;
 }
 
 .museum__header {
     text-align: center;
-    margin-bottom: var(--space-3xl);
+    margin-bottom: var(--space-xl);
 }
 
 .museum__title {
     font-family: var(--font-display);
     font-size: var(--text-4xl);
     font-weight: 400;
+    line-height: 1.2;
     color: var(--color-brown-deep);
     margin-bottom: var(--space-lg);
 }
@@ -1173,12 +1167,12 @@ address {
 
 .museum__gallery-wrapper {
     position: relative;
-    margin-bottom: var(--space-3xl);
+    margin-bottom: 0;
 }
 
 .museum__gallery {
     display: flex;
-    gap: var(--space-xl);
+    gap: var(--space-md);
     padding: var(--space-xl) var(--space-lg);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -1206,10 +1200,6 @@ address {
     transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.museum__item:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
-}
 
 .museum__item-image {
     position: relative;
@@ -1225,9 +1215,6 @@ address {
     transition: transform var(--transition-slow);
 }
 
-.museum__item:hover .museum__item-image img {
-    transform: scale(1.05);
-}
 
 .museum__item-content {
     padding: var(--space-xl);
@@ -1295,6 +1282,7 @@ address {
     font-family: var(--font-display);
     font-size: var(--text-4xl);
     font-weight: 400;
+    line-height: 1.2;
     color: var(--color-brown-deep);
     margin-bottom: var(--space-lg);
 }
@@ -1470,6 +1458,7 @@ address {
     font-family: var(--font-display);
     font-size: var(--text-4xl);
     font-weight: 400;
+    line-height: 1.2;
     color: var(--color-brown-deep);
     margin-bottom: var(--space-lg);
 }
@@ -1630,6 +1619,7 @@ address {
     font-family: var(--font-display);
     font-size: var(--text-4xl);
     font-weight: 400;
+    line-height: 1.2;
     color: var(--color-cream);
     margin-bottom: var(--space-lg);
 }
@@ -1990,9 +1980,8 @@ address {
 }
 
 .checkout__back-nav {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: block;
+    text-align: right;
     color: var(--color-charcoal-light);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -2005,6 +1994,9 @@ address {
 }
 
 .checkout__back-nav svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
     transition: transform var(--transition-base);
 }
 
@@ -2016,7 +2008,7 @@ address {
    Page Header (inner pages)
    ============================================ */
 .page-header {
-    padding: calc(var(--header-height) + var(--space-4xl)) 0 var(--space-3xl);
+    padding: calc(var(--header-height) + var(--space-2xl)) 0 var(--space-lg);
     background: var(--color-cream);
     text-align: center;
     position: relative;
@@ -2073,13 +2065,13 @@ address {
    Shop Page Styles
    ============================================ */
 .shop {
-    padding: var(--space-3xl) 0 var(--space-5xl);
+    padding: var(--space-lg) 0 var(--space-4xl);
 }
 
 /* Search Bar */
 .shop__search {
     max-width: 450px;
-    margin: 0 auto var(--space-2xl);
+    margin: 0 auto var(--space-lg);
     padding: 0 var(--space-md);
 }
 
@@ -2289,7 +2281,7 @@ address {
 
 .shop-card__image {
     position: relative;
-    height: 220px;
+    height: 200px;
     overflow: hidden;
     background: linear-gradient(135deg, var(--color-cream) 0%, #E8E0D8 100%);
 }
@@ -2509,7 +2501,7 @@ address {
    Recipes Page Styles
    ============================================ */
 .recipes-page {
-    padding: var(--space-2xl) 0 var(--space-5xl);
+    padding: var(--space-lg) 0 var(--space-4xl);
 }
 
 .recipes-page__filters {
@@ -2517,7 +2509,7 @@ address {
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-sm);
-    margin-bottom: var(--space-3xl);
+    margin-bottom: var(--space-xl);
 }
 
 .recipes-page__filter {
@@ -2582,7 +2574,7 @@ address {
 }
 
 .recipe-page-card__image {
-    height: 180px;
+    height: 160px;
     overflow: hidden;
     background: var(--color-brown-light);
 }

@@ -543,7 +543,7 @@ function initScrollProgress() {
 console.log(`
 %c🌾 Riseria Capittini %c
 
-L'arte del riso dal 1881
+Riseria Capittini dal 1881
 Galliate, Novara - Piemonte, Italia
 
 Website crafted with passion and attention to detail.
